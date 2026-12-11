@@ -477,8 +477,22 @@
         <svg viewBox="0 0 24 24"><path d="M21 8v8l-9 5-9-5V8l9-5 9 5Z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg>
       </div>
       <div class="card-body">
-        <p class="card-title">Invia un ordine</p>
+        <p class="card-title">Invia un ordine Manuale</p>
         <p class="card-desc">Apre il modulo Ordine Informatore.</p>
+      </div>
+      <svg class="chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+    </a>
+
+    <!-- INVIA UN ORDINE FALCO: apre l'app Catalogo Agenti Falco (Falcosoft).
+         iPhone/PC: pagina App Store (mostra "Apri" se gia' installata).
+         Android: lo script in fondo sostituisce il link per aprire l'app, o Google Play se manca. -->
+    <a class="card" id="falco-card" href="https://apps.apple.com/it/app/catalogo-agenti-falco/id1314858513" target="_blank" rel="noopener">
+      <div class="icon-tile">
+        <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17" cy="20.5" r="1.3"/></svg>
+      </div>
+      <div class="card-body">
+        <p class="card-title">Invia un ordine FALCO</p>
+        <p class="card-desc">Apre l'app Catalogo Agenti Falco. Se non è installata, porta allo store.</p>
       </div>
       <svg class="chevron" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
     </a>
@@ -718,6 +732,17 @@ function showToast(msg) {
       err.textContent = 'Impossibile verificare il codice. Controlla la connessione e riprova.';
     }).then(function () { btn.disabled = false; });
   });
+})();
+</script>
+<script>
+// ── Card FALCO: su Android apre l'app installata, altrimenti Google Play ──
+(function () {
+  var c = document.getElementById('falco-card');
+  if (!c || !/Android/i.test(navigator.userAgent)) return;
+  var play = 'https://play.google.com/store/apps/details?id=air.it.falcosoft.catalogo2';
+  c.href = 'intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;'
+         + 'package=air.it.falcosoft.catalogo2;S.browser_fallback_url=' + encodeURIComponent(play) + ';end';
+  c.removeAttribute('target');
 })();
 </script>
 </body>
